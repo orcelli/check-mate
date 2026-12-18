@@ -1,0 +1,56 @@
+{
+  "name": "check-mate",
+  "productName": "Check Mate",
+  "version": "1.0.0",
+  "description": "Uma janela leve, sempre no topo, para jogar no Chess.com enquanto usa o PC.",
+  "main": "main.js",
+  "author": "Orcelli",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icone": "electron scripts/gerar-icone.js",
+    "build": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.checkmate.janela",
+    "productName": "Check Mate",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icone.ico",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "Check Mate.exe"
+    },
+    "electronLanguages": [
+      "pt-BR",
+      "en-US"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Orcelli/check-mate.git"
+  },
+  "keywords": [
+    "chess",
+    "always-on-top",
+    "windows",
+    "electron",
+    "desktop"
+  ]
+}

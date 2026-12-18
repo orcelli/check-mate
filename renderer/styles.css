@@ -1,0 +1,44 @@
+/* Barra de título fina do Check Mate (32 px, igual a ALTURA_BARRA no main.js) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #1b1e26;
+  color: #e6e8ee;
+  font: 12px/1 "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.barra {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 10px;
+  background: #1b1e26;
+  border-bottom: 1px solid #2a2f3a;
+  -webkit-app-region: drag; /* arrastar a janela pela barra */
+}
+
+.titulo { display: flex; align-items: center; gap: 7px; font-weight: 600; letter-spacing: .2px; }
+.rei { width: 15px; height: 15px; fill: #e8c26a; }
+
+.botoes { display: flex; height: 100%; -webkit-app-region: no-drag; }
+
+.botao {
+  width: 38px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #9aa1b2;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  font: inherit;
+}
+.botao svg { width: 15px; height: 15px; fill: currentColor; }
+.botao:hover { background: #2a2f3a; color: #fff; }
+.botao.texto { width: 44px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.botao.ativo { color: #e8c26a; }
+.botao.fechar:hover { background: #c42b1c; color: #fff; }
